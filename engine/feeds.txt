@@ -1,0 +1,33 @@
+# News feeds the automatic engine reads. One URL per line; # = comment.
+# Edit freely — add any source that publishes an RSS or Atom feed.
+#
+# Publisher feeds come first: their links open the article itself.
+https://www.fiercepharma.com/rss/xml
+https://www.fiercebiotech.com/rss/xml
+https://www.biopharmadive.com/feeds/news/
+https://www.statnews.com/category/pharma/feed/
+https://www.statnews.com/category/biotech/feed/
+https://www.labiotech.eu/feed/
+https://www.pharmaceutical-technology.com/feed/
+https://www.clinicaltrialsarena.com/feed/
+https://pharmaphorum.com/rss.xml
+https://pharmafile.com/feed/
+https://www.pharmexec.com/rss
+https://www.biospace.com/index.rss
+https://www.genengnews.com/feed/
+https://www.expresspharma.in/feed/
+https://pharma.economictimes.indiatimes.com/rss/topstories
+https://www.ema.europa.eu/en/news.xml
+https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml
+# Breadth layer: Google News aggregates ~100 recent headlines per edition from many outlets.
+# Its links go through Google before reaching the article. The publisher link is used instead
+# whenever a feed above covers the same story. Comment these out for publisher links only
+# (expect a much thinner brief).
+# NOTE: the 'when:2d' below is the DAILY window; run_digest._window_feed_url widens it to match
+# longer runs (week->8d, month->31d, year->366d) so Week/Month/Year reviews get real breadth.
+# United States (FDA, US market):
+https://news.google.com/rss/search?q=%28pharmaceutical%20OR%20biotech%20OR%20FDA%20OR%20%22drug%20approval%22%29%20when%3A2d&hl=en-US&gl=US&ceid=US%3Aen
+# Europe (EMA/CHMP, UK/EU pharma):
+https://news.google.com/rss/search?q=%28pharmaceutical%20OR%20biotech%20OR%20EMA%20OR%20CHMP%20OR%20%22drug%20approval%22%29%20when%3A2d&hl=en-GB&gl=GB&ceid=GB%3Aen
+# India / Asia:
+https://news.google.com/rss/search?q=%28pharma%20OR%20biotech%20OR%20%22drug%20approval%22%20OR%20CDSCO%29%20when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen

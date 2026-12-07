@@ -1,0 +1,29 @@
+# Sources you can't read without paying. Articles from them are removed before the brief is
+# written, so they are never cited. Delete a line if you do have access (for example a work or library login).
+#   domain:  matches the publisher's web address
+#   name:    matches the " - Outlet" ending of a Google News headline
+#   prefix:  matches the start of a headline
+prefix: STAT+
+domain: wsj.com
+name: WSJ
+domain: ft.com
+name: Financial Times
+domain: bloomberg.com
+name: Bloomberg.com
+domain: nytimes.com
+name: The New York Times
+domain: washingtonpost.com
+domain: barrons.com
+name: Barron's
+domain: economist.com
+domain: thetimes.com
+domain: endpts.com
+domain: endpoints.news
+name: Endpoints News
+domain: seekingalpha.com
+name: Seeking Alpha
+domain: theinformation.com
+domain: firstwordpharma.com
+name: FirstWord Pharma
+domain: citeline.com
+name: POLITICO Pro

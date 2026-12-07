@@ -1,0 +1,6 @@
+{
+  "delivery_time": "02:17",
+  "target_timezone": "Europe/Rome",
+  "audio_voice": "Daniel",
+  "note": "Cloud attempts at 02:17, 03:47, 05:17 Europe/Rome (the first that runs makes the brief). GitHub often starts scheduled runs hours late. Change with set_schedule.py or the Command Centre; daylight saving is handled by GitHub."
+}

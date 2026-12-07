@@ -1,0 +1,23 @@
+name: Heartbeat
+
+# Dead-man's-switch: runs a few hours after the daily digest cron and fails (so GitHub
+# emails you) if no digest has been archived recently — catching SILENT stalls the digest
+# run can't report (disabled schedule, exhausted quota for days, stuck deploy).
+on:
+  schedule:
+    - cron: "7 15 * * *"     # 15:07 UTC daily, well after the early-morning attempts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check the digest archive is fresh
+        run: python3 pharma-news/check_freshness.py
