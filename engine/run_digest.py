@@ -62,7 +62,6 @@ DEFAULT_FEEDS = [
     "https://endpoints.news/feed/",
     "https://www.statnews.com/category/pharma/feed/",
     "https://www.biopharmadive.com/feeds/news/",
-    "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
 ]
 
 

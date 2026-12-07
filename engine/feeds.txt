@@ -22,7 +22,8 @@ https://www.pharmaceutical-business-review.com/feed/
 # Company press releases: primary sources, but each is the company's own account.
 https://www.prnewswire.com/rss/health-latest-news/pharmaceuticals-list.rss
 https://www.ema.europa.eu/en/news.xml
-https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml
+# FDA's own press-release feed is not listed: fda.gov turns away requests from GitHub's servers,
+# where the daily run happens. FDA news arrives through the trade press, company releases and Google News.
 # Breadth layer: Google News aggregates ~100 recent headlines per edition from many outlets.
 # Its links go through Google before reaching the article. The publisher link is used instead
 # whenever a feed above covers the same story. Comment these out for publisher links only

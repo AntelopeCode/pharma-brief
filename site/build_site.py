@@ -34,12 +34,11 @@ WATCHLIST = ROOT / "pharma-news" / "watchlist.md"
 OUT = ROOT / "site" / "public"
 
 SOURCES = [
-    ("Endpoints", "https://endpoints.news"),
     ("STAT", "https://www.statnews.com/category/pharma/"),
     ("Fierce Pharma", "https://www.fiercepharma.com"),
+    ("Fierce Biotech", "https://www.fiercebiotech.com"),
     ("BioPharma Dive", "https://www.biopharmadive.com"),
     ("Labiotech", "https://www.labiotech.eu"),
-    ("FDA", "https://www.fda.gov/news-events/fda-newsroom"),
     ("EMA", "https://www.ema.europa.eu/en/news"),
 ]
 
@@ -448,7 +447,7 @@ def page(title: str, body: str, home_link: bool = True, repo_url: str = "") -> s
     built_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     built_disp = now_utc.strftime("%b %d, %Y · %H:%M UTC")
     footer = (f'<footer><div class="bar"><div class="foot-nav">{nav}</div>'
-              f'<div class="foot-src">Sources monitored &mdash; {src}</div>'
+              f'<div class="foot-src">Sources monitored &mdash; {src}, other trade titles and Google News</div>'
               f'<div class="foot-built">Last updated <time data-utc="{built_iso}">{built_disp}</time></div>'
               f'</div></footer>')
     head_theme = ('<script>(function(){try{var t=localStorage.getItem("theme")||"auto";'
