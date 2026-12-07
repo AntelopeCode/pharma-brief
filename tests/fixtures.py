@@ -44,6 +44,14 @@ def load_check_freshness():
     return _load(ROOT / "pharma-news" / "check_freshness.py", "check_freshness_under_test")
 
 
+def load_checks():
+    return _load(ROOT / "engine" / "checks.py", "checks_under_test")
+
+
+def load_check_models():
+    return _load(ROOT / "pharma-news" / "check_models.py", "check_models_under_test")
+
+
 def load_set_schedule():
     return _load(ROOT / "pharma-news" / "set_schedule.py", "set_schedule_under_test")
 

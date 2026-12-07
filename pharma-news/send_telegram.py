@@ -39,7 +39,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from pharma_render import strip_md_pseudo_citations   # shared with the site + email renderers
 
 SECRETS_PATH = Path.home() / ".config" / "pharma-news" / "secrets.env"
-DEFAULT_SITE = "https://bestcodereverforsure.github.io/pharma-brief/"
+DEFAULT_SITE = "https://antelopecode.github.io/pharma-brief/"
 TG_API = "https://api.telegram.org/bot{token}/sendMessage"
 MAX_LEN = 3900  # Telegram hard limit is 4096; leave headroom.
 _RETRY_DELAYS = (0, 3, 8)

@@ -2,7 +2,7 @@
 
 Runs the digest **without Claude** - on a plain API, per-token (no subscription). Same methodology, just a different brain and a different news source.
 
-> **Engine:** `run_digest.py` is multi-engine. **Gemini is the default** (free tier — see the top-level README §8); **DeepSeek is the fallback**. Pick with the `PHARMA_ENGINE` env var / repo Variable. This page documents the DeepSeek option specifically.
+> **Engine:** `run_digest.py` is multi-engine. **Gemini is the default** (free tier — see docs/MANUAL.md §8); **DeepSeek is the alternative** (automatic fallback is opt-in). Pick with the `PHARMA_ENGINE` env var / repo Variable. This page documents the DeepSeek option specifically.
 
 ## How it differs from the Claude version
 

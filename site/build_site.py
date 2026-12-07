@@ -343,7 +343,7 @@ def rss_feed(items: list, base_url: str, built: dt.datetime) -> str:
              '<rss version="2.0"><channel>',
              '<title>Pharma Morning Brief</title>',
              f'<link>{esc(base_url)}</link>',
-             '<description>Balanced, fact-checked pharmaceutical-sector news — a 2–3 minute morning brief.</description>',
+             '<description>Balanced, source-linked pharmaceutical-sector news — a 2–3 minute morning brief.</description>',
              f'<lastBuildDate>{format_datetime(built)}</lastBuildDate>']
     for it in items:
         parts += ['<item>',
@@ -766,7 +766,7 @@ ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role
 MANIFEST_JSON = json.dumps({
     "name": "Pharma Morning Brief",
     "short_name": "Pharma Brief",
-    "description": "A balanced, fact-checked 2-3 minute pharmaceutical-sector morning brief.",
+    "description": "A balanced, source-linked 2-3 minute pharmaceutical-sector morning brief.",
     "start_url": "index.html",
     "scope": "./",
     "display": "standalone",
@@ -926,14 +926,14 @@ def build():
 <header class="masthead">
   <div class="kicker">Daily Pharmaceutical Intelligence</div>
   <h1 class="brand">Pharma Morning Brief</h1>
-  <p class="tagline">Balanced, fact-checked &mdash; in the time it takes to drink a coffee.</p>
+  <p class="tagline">Balanced, source-linked &mdash; in the time it takes to drink a coffee.</p>
 </header>
 <div id="results" style="display:none"></div>
-<section class="block" id="about"><div class="block-label">About</div><div class="block-body">
-  <p><strong>Pharma Morning Brief</strong> turns each day's global pharmaceutical news into a fact-checked, ~3-minute executive read &mdash; for someone entering pharma who needs to stay current without scanning 20 outlets. Weekdays: a daily brief; Saturday: a <em>Week in Review</em>; Sunday: a <em>Week Ahead</em>. On the last weekend of each month these widen to a <em>Month in Review</em> and <em>Month Ahead</em>, and at the close of December to a <em>Year in Review</em> and <em>Year Ahead</em>.</p>
-  <p>Every fact is grounded in a real, linked source and passed through an automated <strong>grounding check</strong> that removes claims the sources don't support; niche terms are glossed in plain language. It runs automatically each morning on <em>Gemini</em> (free) &mdash; one click switches to <em>DeepSeek</em> &mdash; with the richest analysis available on demand via <em>Claude</em>. Each issue is labelled with the engine that wrote it.</p>
-</div></section>
 <section class="block" id="latest"><div class="block-label">Latest brief</div><div class="block-body brief">{latest_html}</div></section>
+<section class="block" id="about"><div class="block-label">About</div><div class="block-body">
+  <p><strong>Pharma Morning Brief</strong> turns each day's global pharmaceutical news into a ~3-minute executive read, written by AI &mdash; for anyone who needs to stay current on the industry without scanning 20 outlets. Weekdays: a daily brief; Saturday: a <em>Week in Review</em>; Sunday: a <em>Week Ahead</em>. On the last weekend of each month these widen to a <em>Month in Review</em> and <em>Month Ahead</em>, and at the close of December to a <em>Year in Review</em> and <em>Year Ahead</em>.</p>
+  <p>The writer works only from the day's news feeds and cites them by number; the links are attached by code, never written by the AI. Two AI models, one of them different from the writer, then run a <strong>grounding check</strong>, reading the full page of the sources that open, and unsupported claims are edited out; code separately looks for each figure in the cited sources. Both can miss errors, so follow the links for anything important. Niche terms are glossed in plain language. It runs automatically each morning on <em>Gemini</em> (free) and can be switched to <em>DeepSeek</em>, with a <em>Claude</em> version available on demand. Each issue is labelled with the engine that wrote it.</p>
+</div></section>
 {index_catalysts}
 {market_block}
 {latest_src_section}

@@ -17,6 +17,10 @@ https://www.biospace.com/index.rss
 https://www.genengnews.com/feed/
 https://www.expresspharma.in/feed/
 https://pharma.economictimes.indiatimes.com/rss/topstories
+https://medcitynews.com/feed/
+https://www.pharmaceutical-business-review.com/feed/
+# Company press releases: primary sources, but each is the company's own account.
+https://www.prnewswire.com/rss/health-latest-news/pharmaceuticals-list.rss
 https://www.ema.europa.eu/en/news.xml
 https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml
 # Breadth layer: Google News aggregates ~100 recent headlines per edition from many outlets.

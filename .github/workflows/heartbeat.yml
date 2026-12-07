@@ -3,6 +3,7 @@ name: Heartbeat
 # Dead-man's-switch: runs a few hours after the daily digest cron and fails (so GitHub
 # emails you) if no digest has been archived recently — catching SILENT stalls the digest
 # run can't report (disabled schedule, exhausted quota for days, stuck deploy).
+# It also fails when Google is retiring a Gemini model the brief uses.
 on:
   schedule:
     - cron: "7 15 * * *"     # 15:07 UTC daily, well after the early-morning attempts
@@ -21,3 +22,8 @@ jobs:
           python-version: "3.12"
       - name: Check the digest archive is fresh
         run: python3 pharma-news/check_freshness.py
+      - name: Check no Gemini model in use is being retired
+        if: ${{ !cancelled() }}    # run even if the freshness check failed
+        env:
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python3 pharma-news/check_models.py

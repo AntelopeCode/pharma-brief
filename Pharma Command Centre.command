@@ -39,7 +39,7 @@ pick_kind(){ local k; k=$(menu "What kind of brief?" \
 wf_state(){ gh api "repos/$REPO/actions/workflows" --jq ".workflows[]|select(.path==\".github/workflows/$WF\")|.state" 2>/dev/null; }
 recips(){ grep '^EMAIL_TO=' "$S" 2>/dev/null | cut -d= -f2-; }
 set_recips(){ perl -i -pe "s|^EMAIL_TO=.*|EMAIL_TO=$1|" "$S"; [ -n "$REPO" ] && gh secret set EMAIL_TO --body "$1" -R "$REPO" >/dev/null 2>&1; }
-sched(){ python3 -c "import json;c=json.load(open('pharma-news/config.json'));print(c.get('delivery_time','02:17'),c.get('target_timezone','Europe/Rome'))" 2>/dev/null || echo "07:00 Europe/Rome"; }
+sched(){ python3 -c "import json;c=json.load(open('pharma-news/config.json'));print(c.get('delivery_time','02:17'),c.get('target_timezone','Europe/Rome'))" 2>/dev/null || echo "02:17 Europe/Rome"; }
 engine_name(){ local e; e=$(grep '^PHARMA_ENGINE=' "$S" 2>/dev/null | cut -d= -f2- | sed "s/[\"' ]//g"); [ -z "$e" ] && e="gemini (default)"; echo "$e"; }
 fallback_state(){ local v; v=$(grep '^PHARMA_ENGINE_FALLBACK=' "$S" 2>/dev/null | cut -d= -f2- | sed "s/[\"' ]//g" | tr 'A-Z' 'a-z'); case "$v" in 1|on|true|yes) echo on;; *) echo off;; esac; }
 status_line(){ echo "Engine: $(engine_name)   Fallback if busy: $(fallback_state)   Daily send: $(sched)"; }

@@ -29,7 +29,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SECRETS_PATH = Path.home() / ".config" / "pharma-news" / "secrets.env"
 RESEND_ENDPOINT = "https://api.resend.com/emails"
-DEFAULT_SITE = "https://bestcodereverforsure.github.io/pharma-brief/"   # web home; override via SITE_URL
+DEFAULT_SITE = "https://antelopecode.github.io/pharma-brief/"   # web home; override via SITE_URL
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 # Citation/markets/catalyst data logic is shared with the website renderer so the email

@@ -11,7 +11,7 @@ A little robot that reads the pharma news for you every morning, writes a 2-3 mi
 **Double-click `Pharma Command Centre.command`** in this folder. One menu controls everything (simple Mac pop-ups, no typing):
 - **Generate a digest now** (on this Mac) - pick window + edition + email
 - **Run the cloud digest now** - emails you and updates the website
-- **Turn the daily 7am cloud digest ON / OFF**
+- **Turn the daily cloud digest ON / OFF**
 - **Open the website**
 - **Status** - last run, is the daily one on, last cloud run
 - **Edit** your watchlist / news sources / calendar
@@ -37,17 +37,17 @@ That's the whole thing. Everything below is just *where* and *when* the cooks wo
 
 ## Where you READ it
 - **📧 Email** - lands in your Gmail every morning. This is your main way to read it (works on your phone).
-- **🌐 Website** - https://bestcodereverforsure.github.io/pharma-brief/ - a nice page with the latest digest, a calendar of upcoming events (you can subscribe to it), charts, an archive of past digests, and a search box. There's a **▶ Listen** button to hear a brief read aloud, a **Threads** page to follow a topic (e.g. Eli Lilly) across every brief, and you can **install it on your phone and read offline**. Open it anywhere.
+- **🌐 Website** - https://antelopecode.github.io/pharma-brief/ - a nice page with the latest digest, a calendar of upcoming events (you can subscribe to it), charts, an archive of past digests, and a search box. There's a **▶ Listen** button to hear a brief read aloud, a **Threads** page to follow a topic (e.g. Eli Lilly) across every brief, and you can **install it on your phone and read offline**. Open it anywhere.
 
 ---
 
 ## When it runs (the automatic part)
-- **In the cloud (GitHub), every morning at 7am Rome time.** Mon-Fri it's the tight daily brief; **Saturday** a deeper "Week in Review" (looking back); **Sunday** a "Week Ahead" (looking forward). On the **last weekend of each month** these grow into a "Month in Review" and "Month Ahead", and at the **end of December** into a "Year in Review" and "Year Ahead". This is the reliable one - it runs even if your laptop is closed or off, because it's on GitHub's computers, not yours. It makes the digest (Gemini by default), emails you, posts a Telegram card you can share, and updates the website.
+- **In the cloud (GitHub), early every morning.** It first tries at 02:17 Rome time, with two more tries later in case GitHub is late. Mon-Fri it's the tight daily brief; **Saturday** a deeper "Week in Review" (looking back); **Sunday** a "Week Ahead" (looking forward). On the **last weekend of each month** these grow into a "Month in Review" and "Month Ahead", and at the **end of December** into a "Year in Review" and "Year Ahead". This is the reliable one - it runs even if your laptop is closed or off, because it's on GitHub's computers, not yours. It makes the digest (Gemini by default), emails you, posts a Telegram card you can share, and updates the website.
 - You don't have to do anything. It just happens.
 - **If Gemini is briefly too busy** (Google's free tier sometimes says "overloaded"), it waits and retries for a bit. If it still can't run, you get an email so you know that morning was missed — it does **not** quietly switch to the paid cook. If you'd rather it fall back to DeepSeek on those days so the brief always lands, turn that on in the Command Centre under **Settings → Engine fallback** (off by default).
 
 ## How to STOP or START the automatic run
-1. Go to **github.com/BestCoderEverForSure/pharma-brief**
+1. Go to **github.com/AntelopeCode/pharma-brief**
 2. Click the **"Actions"** tab at the top.
 3. Click the workflow named **"Pharma Morning Digest"** on the left.
 4. **To stop:** click the **"•••"** button (top right) → **"Disable workflow."**
@@ -83,4 +83,4 @@ Edit these files (then, for the cloud, push them to GitHub):
 ## If something looks wrong
 - **No email arrived?** Check Gmail spam. Then GitHub → Actions tab → did the last run succeed (green ✓) or fail (red ✗)? Click it to see why.
 - **Want to pause everything?** Disable the workflow (see "How to STOP" above).
-- See `README.md` for the detailed/technical version, and `ROADMAP.md` for what's done and what's next.
+- See `docs/MANUAL.md` for the detailed/technical version, and `ROADMAP.md` for what's done and what's next.

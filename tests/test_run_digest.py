@@ -88,6 +88,89 @@ class TestFinalizeProperties(unittest.TestCase):
         self.assertNotIn("~9 min read", self.out)  # the model's guess was replaced
 
 
+class TestFooterHonesty(unittest.TestCase):
+    ITEMS = [{"title": "Drug sales rose 40%", "summary": "", "link": "https://a.example/1", "when": "n/a"},
+             {"title": "Rival deal", "summary": "", "link": "https://a.example/2", "when": "n/a"}]
+    DRAFT = "# T\n\n## TL;DR\n- Sales rose 40% [1]\n- A $2 billion deal [2]\n" + "word " * 60
+
+    def footer(self, report):
+        return rd.finalize(self.DRAFT, self.ITEMS, "Gemini", "writer", report).split("\n---\n")[-1]
+
+    def test_unchecked_brief_does_not_claim_a_check(self):
+        for report in (None, {"checked": False}):
+            out = self.footer(report)
+            self.assertIn("did not complete", out)
+            self.assertNotIn("then run through", out)
+            self.assertIn("Not investment advice.", out)
+
+    def test_states_checker_and_how_much_was_readable(self):
+        out = self.footer({"checked": True, "reviewers": ["other"], "articles": {1: "text"}})
+        self.assertIn("a different model (other)", out)
+        self.assertIn("1 of 2 cited sources", out)
+
+    def test_same_model_is_not_called_different(self):
+        out = self.footer({"checked": True, "reviewers": ["writer"]})
+        self.assertIn("the writing model (writer)", out)
+        self.assertNotIn("a different model", out)
+
+    def test_unmatched_figures_are_named(self):
+        out = self.footer({"checked": True, "reviewers": ["other", "writer"]})
+        self.assertIn("a different model (other) and the writing model (writer)", out)
+        self.assertIn("did not find them", out)
+        self.assertIn("$2 billion", out)
+        self.assertNotIn("40%", out)
+
+
+class TestReviewerModel(unittest.TestCase):
+    def test_checker_differs_from_writer(self):
+        base = {"GEMINI_API_KEY": "k"}
+        self.assertEqual(rd.reviewer_secrets(base)["GEMINI_MODEL"], "gemini-3.8-flash")
+        wrote_with_backup = {**base, "GEMINI_MODEL": "gemini-3.8-flash"}
+        self.assertEqual(rd.reviewer_secrets(wrote_with_backup)["GEMINI_MODEL"], "gemini-4-hydrogen")
+
+    def test_engine_without_a_second_model_is_unchanged(self):
+        s = {"DEEPSEEK_API_KEY": "k", "DEEPSEEK_MODEL": "m"}
+        self.assertEqual(rd.reviewer_secrets(s), s)
+
+    def test_review_records_the_model_that_answered(self):
+        s = {"GEMINI_API_KEY": "k", "GEMINI_MODEL": "gemini-3.8-flash"}
+        with mock.patch.object(rd, "call_model", lambda *a, **k: "### GROUNDING\nPASS\n"):
+            rd.review_digest(s, "d", "c", dt.date(2026, 6, 14))
+        self.assertEqual(s["_USED"], "gemini-3.8-flash")
+
+
+class TestRunChecks(unittest.TestCase):
+    SECRETS = {"GEMINI_API_KEY": "k"}
+
+    def run_with(self, replies):
+        """replies: {model name: model output or an exception}."""
+        def fake(secrets, system, user):
+            reply = replies.get(secrets["GEMINI_MODEL"], RuntimeError("down"))
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        with mock.patch.object(rd, "call_model", fake), mock.patch.object(rd, "model_chain",
+                lambda s, e: [rd.engine_model(s, e)]):
+            return rd.run_checks(self.SECRETS, "d", "c", dt.date(2026, 6, 14))
+
+    OK = "### GROUNDING\nPASS\n"
+    BAD = "### GROUNDING\n- wrong country\n"
+
+    def test_either_checker_can_flag(self):
+        ok, issues, _, models = self.run_with({"gemini-3.8-flash": self.OK, "gemini-4-hydrogen": self.BAD})
+        self.assertFalse(ok)
+        self.assertIn("wrong country", issues)
+        self.assertEqual(models, ["gemini-3.8-flash", "gemini-4-hydrogen"])
+
+    def test_one_checker_down_leaves_the_other(self):
+        ok, _, _, models = self.run_with({"gemini-4-hydrogen": self.OK})
+        self.assertTrue(ok)
+        self.assertEqual(models, ["gemini-4-hydrogen"])
+
+    def test_no_checker_means_no_verdict(self):
+        self.assertEqual(self.run_with({}), (None, "", [], []))
+
+
 class TestSmallHelpers(unittest.TestCase):
     def test_norm_title(self):
         self.assertEqual(rd._norm_title("Lilly's Tirzepatide: A Win!"), "lillystirzepatideawin")
@@ -750,17 +833,17 @@ class TestReviewDigest(unittest.TestCase):
         self.assertIn("Lilly cured cancer", issues)
         self.assertEqual(events, [])
 
-    def test_malformed_output_is_failsafe_pass(self):
-        # Model ignored the format → don't trust a parse; pass grounding (fail-safe).
-        ok, issues, events = self._review("Sure! Overall the digest looks great.")
-        self.assertEqual((ok, issues, events), (True, "", []))
+    def test_malformed_output_gives_no_verdict(self):
+        # Model ignored the format → don't trust a parse, and don't call it a pass.
+        for out in ("Sure! Overall the digest looks great.", "### GROUNDING\nLooks fine."):
+            self.assertEqual(self._review(out), (None, "", []))
 
     def test_call_failure_is_failsafe(self):
         def boom(*a, **k):
             raise RuntimeError("network down")
         with mock.patch.object(rd, "call_model", boom):
             result = rd.review_digest({}, "d", "c", self.TODAY)
-        self.assertEqual(result, (True, "", []))
+        self.assertEqual(result, (None, "", []))
 
     def test_revision_keeps_original_when_result_is_thin(self):
         # A revision that comes back hollow must NOT ship — fall back to the (already-guarded)
