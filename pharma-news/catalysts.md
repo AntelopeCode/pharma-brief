@@ -23,6 +23,7 @@ Known upcoming pharma catalysts. The digest reads this file AND refreshes/extend
 
 ## Auto-detected (from recent briefs)
 - **2026-12-30** · Saol Therapeutics SL1009 (DCA) FDA PDUFA date (auto-detected 2026-07-29)
+- **2026-12-30** · Cogent Biosciences bezuclastinib (Ekitna) NonAdvSM FDA decision (expected delay) (auto-detected 2026-12-08)
 - **2027-01-01** · PBM disclosure rule takes effect (auto-detected 2026-10-30)
 - **2027-01-01** · Medicare 340B payment cuts and site-neutral payments expansion (auto-detected 2026-11-08)
 - **2027-01-12** · Trump administration rule on imported medicines (auto-detected 2026-10-15)
@@ -32,4 +33,5 @@ Known upcoming pharma catalysts. The digest reads this file AND refreshes/extend
 - **2027-03-10** · Intellia Therapeutics Lonvoguran Ziclumeran (Lonvo-z) PDUFA date for HAE (auto-detected 2026-09-09)
 - **2027-04-09** · HLB Liver Cancer Drug FDA Decision (auto-detected 2026-11-04)
 - **2027-05-01** · uniQure's AMT-130 gene therapy PDUFA date for Huntington's disease (auto-detected 2026-11-03)
+- **2027-06-29** · Cogent Biosciences bezuclastinib (Ekitna) advanced systemic mastocytosis FDA decision (auto-detected 2026-12-08)
 - **2027-07-23** · GSK Jideytro sNDA PDUFA goal date (auto-detected 2026-11-30)
