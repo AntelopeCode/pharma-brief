@@ -22,6 +22,7 @@ Known upcoming pharma catalysts. The digest reads this file AND refreshes/extend
 > Tip: keep this trimmed to genuinely material, near-term catalysts. The digest will flag anything within 7 days automatically.
 
 ## Auto-detected (from recent briefs)
+- **2026-12-15** · CDSCO registration deadline for India's blood centres on ONDLS and e-RaktKosh portals (auto-detected 2026-12-10)
 - **2026-12-30** · Saol Therapeutics SL1009 (DCA) FDA PDUFA date (auto-detected 2026-07-29)
 - **2026-12-30** · Cogent Biosciences bezuclastinib (Ekitna) NonAdvSM FDA decision (expected delay) (auto-detected 2026-12-08)
 - **2027-01-01** · PBM disclosure rule takes effect (auto-detected 2026-10-30)
