@@ -27,6 +27,7 @@ Known upcoming pharma catalysts. The digest reads this file AND refreshes/extend
 - **2027-01-01** · PBM disclosure rule takes effect (auto-detected 2026-10-30)
 - **2027-01-01** · Medicare 340B payment cuts and site-neutral payments expansion (auto-detected 2026-11-08)
 - **2027-01-12** · Trump administration rule on imported medicines (auto-detected 2026-10-15)
+- **2027-01-14** · Riboscience presentation at Keystone Symposium for Innate Immunity (auto-detected 2026-12-22)
 - **2027-01-28** · Insmed ARIKAYCE sNDA PDUFA date (auto-detected 2026-09-22)
 - **2027-02-01** · ISPE Facilities of the Future Conference, Long Beach (auto-detected 2026-12-16)
 - **2027-02-28** · Apnimed Oxnimbi PDUFA date (auto-detected 2026-09-09)
