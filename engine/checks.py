@@ -71,6 +71,12 @@ _FIGURE = re.compile(
     r"(?!\d)(?!(?:st|nd|rd|th)\b)"
     r"(?P<unit>\s?(?:%|per ?cent\b|(?:billion|million|trillion|bn|mn|crore|lakh)\b|[BMKx]\b))?")
 _LABEL_BEFORE = re.compile(r"(?:\b(?:phase|type|stage|part|grade|cohort|no\.)[\s-]*(?:\d/)?)$", re.I)
+# "December 31" and "within 24 hours" are dates and time windows, not facts to match.
+_DATE_BEFORE = re.compile(r"(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+$")
+_WINDOW_BEFORE = re.compile(r"\b(?:within|past|last|next)\s+$", re.I)
+_WINDOW_AFTER = re.compile(r"^\s*(?:hours?|days?)\b", re.I)
+_FLOOR_BEFORE = re.compile(r"\b(?:over|more than|above|at least)\s+$", re.I)
+_UP_TO = re.compile(r"\b(?:up to|as much as)\b", re.I)
 _WORDS = {w: str(i) for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
     "fifteen sixteen seventeen eighteen nineteen twenty".split())}
@@ -86,6 +92,8 @@ def _norm(number: str) -> str:
 def _numbers_in(source: str) -> set:
     """Every number a source mentions, in digits or as a word."""
     found = {_norm(n) for n in re.findall(r"\d+(?:,\d{2,3})*(?:\.\d+)?", source)}
+    found |= {_norm(f"{float(n) * 1000:.0f}")                     # "27k participants" = 27,000
+              for n in re.findall(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)k\b", source)}
     found |= {_WORDS[w] for w in re.findall(r"[a-z]+", source.lower()) if w in _WORDS}
     return found
 
@@ -100,10 +108,45 @@ def _figures_in(line: str) -> list[tuple[str, str]]:
         if _LABEL_BEFORE.search(line[:m.start()]):
             continue
         value = _norm(m["number"])
+        before, after = line[:m.start()], line[m.end():]
+        if _DATE_BEFORE.search(before) or (_WINDOW_BEFORE.search(before) and _WINDOW_AFTER.search(after)):
+            continue
         bare = not (m["currency"] or m["unit"])
         if bare and value.isdigit() and (int(value) < 10 or 1990 <= int(value) <= 2100):
             continue
         out.append((m.group(0).strip(), value))
+    return out
+
+
+def _rounded_down(line: str, written: str, value: str, allowed: set) -> bool:
+    """"over 25%" is supported by a source that says 25.7%."""
+    before = line[:line.find(written)]
+    if not _FLOOR_BEFORE.search(before):
+        return False
+    floor = float(value)
+    return any(floor < float(x) < floor + 1 for x in allowed)
+
+
+def dropped_up_to(draft: str, items: list[dict], articles: dict) -> list[str]:
+    """Money figures a cited source gives as a ceiling ("up to $11.2bn", usually because
+    part depends on milestones) that the draft states as if certain."""
+    out = []
+    for line in draft.split("## Sources")[0].splitlines():
+        for m in _FIGURE.finditer(_CITE.sub(" ", line)):
+            if not m["currency"]:
+                continue
+            if _UP_TO.search(_CITE.sub(" ", line)[max(0, m.start() - 30):m.start()]):
+                continue
+            number = re.escape(m["number"])
+            ceiling = re.compile(rf"\b(?:up to|as much as)\s+(?:US)?[$€£]\s?{number}(?![\d.])", re.I)
+            for n in citations(line):
+                if 1 <= n <= len(items):
+                    it = items[n - 1]
+                    if ceiling.search(" ".join((it.get("title", ""), it.get("summary", ""), articles.get(n, "")))):
+                        written = m.group(0).strip()
+                        if written not in out:
+                            out.append(written)
+                        break
     return out
 
 
@@ -129,6 +172,6 @@ def unmatched_figures(draft: str, items: list[dict], articles: dict, extra: str 
         allowed = (_numbers_in(" ".join(map(source_text, cited))) | extra_numbers) if cited else everything
         for written, value in _figures_in(line):
             checked += 1
-            if value not in allowed and written not in missing:
+            if value not in allowed and not _rounded_down(line, written, value, allowed) and written not in missing:
                 missing.append(written)
     return checked, missing

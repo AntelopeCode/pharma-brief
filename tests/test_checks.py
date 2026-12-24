@@ -47,6 +47,29 @@ class TestFigures(unittest.TestCase):
         self.assertEqual(self.run_check(text), (0, []))
 
 
+class TestFalseAlarmsAndQualifiers(unittest.TestCase):
+    ITEMS = [item("Vaccine trial with 27k participants", "weight loss of 25.7% was seen"),
+             item("AstraZeneca to buy Rhythm in deal worth up to $11.2bn")]
+
+    def missing(self, line):
+        return checks.unmatched_figures(line, self.ITEMS, {})[1]
+
+    def test_thousands_written_as_k(self):
+        self.assertEqual(self.missing("A ~27,000-person trial [1]"), [])
+
+    def test_over_x_is_supported_by_a_slightly_higher_figure(self):
+        self.assertEqual(self.missing("Weight loss of over 25% [1]"), [])
+        self.assertEqual(self.missing("Weight loss of 25% [1]"), ["25%"])
+        self.assertEqual(self.missing("Weight loss of over 24% [1]"), ["24%"])
+
+    def test_dates_and_time_windows_are_skipped(self):
+        self.assertEqual(self.missing("Filing before December 31, two deals within 24 hours [1]"), [])
+
+    def test_dropped_up_to_is_reported(self):
+        self.assertEqual(checks.dropped_up_to("An $11.2 billion buyout [2]", self.ITEMS, {}), ["$11.2 billion"])
+        self.assertEqual(checks.dropped_up_to("A buyout worth up to $11.2 billion [2]", self.ITEMS, {}), [])
+
+
 class TestArticles(unittest.TestCase):
     PAGE = ("<script><p>" + "junk " * 200 + "</p></script><p>short</p><p>"
             + "The trial met its goal in adults &amp; teenagers. " * 20 + "</p>")

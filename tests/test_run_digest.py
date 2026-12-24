@@ -900,5 +900,12 @@ class TestParseFeedEntityGuard(unittest.TestCase):
         self.assertEqual(rd.parse_feed(bomb, dt.datetime(2020, 1, 1, tzinfo=dt.timezone.utc)), [])
 
 
+class TestBrokenCdata(unittest.TestCase):
+    def test_marker_is_removed_and_the_text_kept(self):
+        engine = F.load_run_digest()
+        self.assertEqual(engine._unwrap_cdata("<!(CDATA(FDA approves a drug (again)))>"), "FDA approves a drug (again)")
+        self.assertEqual(engine._unwrap_cdata("Plain (title)"), "Plain (title)")
+
+
 if __name__ == "__main__":
     unittest.main()
