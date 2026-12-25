@@ -38,5 +38,6 @@ Known upcoming pharma catalysts. The digest reads this file AND refreshes/extend
 - **2027-05-01** · uniQure's AMT-130 gene therapy PDUFA date for Huntington's disease (auto-detected 2026-11-03)
 - **2027-06-28** · Moderna and MSD intismeran PDUFA date (auto-detected 2026-12-24)
 - **2027-06-29** · Cogent Biosciences bezuclastinib (Ekitna) advanced systemic mastocytosis FDA decision (auto-detected 2026-12-08)
+- **2027-07-04** · Compass Pathways COMP360 (psilocybin) FDA priority review action date for treatment-resistant depression (auto-detected 2026-12-25)
 - **2027-07-23** · GSK Jideytro sNDA PDUFA goal date (auto-detected 2026-11-30)
 - **2027-07-25** · Gilead and Merck weekly oral islatravir/lenacapavir HIV tablet FDA target action date (auto-detected 2026-12-14)
