@@ -22,8 +22,6 @@ Known upcoming pharma catalysts. The digest reads this file AND refreshes/extend
 > Tip: keep this trimmed to genuinely material, near-term catalysts. The digest will flag anything within 7 days automatically.
 
 ## Auto-detected (from recent briefs)
-- **2027-01-01** · PBM disclosure rule takes effect (auto-detected 2026-10-30)
-- **2027-01-01** · Medicare 340B payment cuts and site-neutral payments expansion (auto-detected 2026-11-08)
 - **2027-01-12** · Trump administration rule on imported medicines (auto-detected 2026-10-15)
 - **2027-01-14** · Riboscience presentation at Keystone Symposium for Innate Immunity (auto-detected 2026-12-22)
 - **2027-01-28** · Insmed ARIKAYCE sNDA PDUFA date (auto-detected 2026-09-22)

@@ -1,11 +1,6 @@
 {
-  "last_run": "2027-01-01T08:41:54Z",
+  "last_run": "2027-01-02T08:21:00Z",
   "history": [
-    {
-      "date": "2026-10-31",
-      "mode": "month_review",
-      "articles": 350
-    },
     {
       "date": "2026-11-01",
       "mode": "ahead",
@@ -300,6 +295,11 @@
       "date": "2027-01-01",
       "mode": "daily",
       "articles": 197
+    },
+    {
+      "date": "2027-01-02",
+      "mode": "review",
+      "articles": 53
     }
   ]
 }
